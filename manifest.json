@@ -1,0 +1,17 @@
+{
+  "name": "Valtrix — Control. Track. Grow.",
+  "short_name": "Valtrix",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B071B",
+  "theme_color": "#0B071B",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
