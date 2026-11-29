@@ -364,7 +364,7 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <p class="text-xs font-extrabold text-white truncate">Install Valtrix App</p>
+            <p class="text-xs font-extrabold text-white truncate">Install Valtrix App (Android)</p>
             <p class="text-[10px] text-purple-200/80 truncate">Full-screen experience &amp; instant access</p>
           </div>
         </div>
@@ -3176,19 +3176,19 @@
 
         <!-- Install App -->
         <button onclick="handleManualInstallClick()" class="w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#A855F7] text-white text-xs font-extrabold shadow-md shadow-purple-600/20 flex items-center justify-center gap-1.5 active:scale-95 transition">
-          <span>📲 Install Valtrix App</span>
+          <span>📲 Install App (Android)</span>
         </button>
 
         <!-- Data & Backup Controls -->
         <div class="grid grid-cols-2 gap-2">
           <button onclick="exportTransactionExcel()" class="py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-[#1D1540] border border-slate-200 dark:border-purple-900/40 text-xs font-bold hover:border-purple-500/40 transition active:scale-95">
-            📊 Export CSV
+            📊 Export to Excel
           </button>
           <button onclick="downloadBackupJSON()" class="py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-[#1D1540] border border-slate-200 dark:border-purple-900/40 text-xs font-bold hover:border-purple-500/40 transition active:scale-95">
-            💾 Backup JSON
+            💾 Take Backup
           </button>
           <button onclick="document.getElementById('json-restore-input').click()" class="py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-[#1D1540] border border-slate-200 dark:border-purple-900/40 text-xs font-bold hover:border-purple-500/40 transition active:scale-95">
-            📂 Restore JSON
+            📂 Restore Backup
           </button>
           <button onclick="openResetConfirmModal()" class="py-2.5 px-3 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-500 text-xs font-extrabold transition active:scale-95">
             🗑️ Reset All Data
@@ -3196,20 +3196,19 @@
         </div>
 
         <!-- Support & Feedback Card -->
-        <div class="p-3.5 rounded-2xl bg-purple-500/10 border border-purple-500/25 space-y-1.5">
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#1D1540]/80 border border-slate-200/80 dark:border-purple-800/40 space-y-1.5">
           <p class="text-xs font-extrabold text-[#7C3AED] dark:text-[#C084FC]">💬 Support &amp; Feedback</p>
           <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
             Encountered an error, have a query, or want to share a suggestion? Mail us directly:
           </p>
-          <a href="mailto:harshit.rajpurohit2012@gmail.com?subject=Valtrix%20App%20%E2%80%94%20Feedback%20%2F%20Support" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C3AED] dark:text-[#E9D5FF] underline underline-offset-2 break-all">
+          <a href="mailto:harshit.rajpurohit2012@gmail.com" class="inline-block text-[11px] font-bold text-slate-900 dark:text-white underline decoration-[#A855F7] underline-offset-2 break-all">
             ✉️ harshit.rajpurohit2012@gmail.com
           </a>
         </div>
 
-        <!-- Creator Badge -->
-        <div class="text-center pt-1">
-          <p class="text-[10px] font-bold tracking-wider uppercase text-slate-400">Valtrix v3.2 • Built by Harshit Rajpurohit</p>
-        </div>
+        <p class="text-center text-[10px] font-bold uppercase tracking-widest text-slate-400 pt-1">
+          VALTRIX V3.2 • BUILT BY HARSHIT RAJPUROHIT
+        </p>
       `;
     }
 
@@ -3226,7 +3225,7 @@
         rows.push([tx.date, tx.type, safeCsvCell(catName), safeCsvCell(tx.note), tx.amount]);
       });
 
-      const csv = rows.map(r => r.join(',')).join('\n');
+      const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -3236,7 +3235,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('CSV exported!');
+      showToast('Exported to Excel!');
     }
 
     function downloadBackupJSON() {
@@ -3249,7 +3248,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Backup JSON downloaded!');
+      showToast('Backup downloaded!');
     }
 
     function handleRestoreJSON(e) {
@@ -3347,8 +3346,13 @@
     function handleManualInstallClick() {
       if (deferredInstallPrompt) {
         triggerPwaInstall();
+        return;
+      }
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIOS) {
+        showToast('On iPhone/iPad: tap Share in Safari → Add to Home Screen');
       } else {
-        showToast('Open browser menu (⋮ or Share) → Tap "Install app" or "Add to Home Screen"');
+        showToast('Open Chrome menu (⋮) → Tap "Install app" or "Add to Home Screen"');
       }
     }
 
