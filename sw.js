@@ -1,6 +1,10 @@
-const CACHE = 'valtrix-v3.2';
+const CACHE = 'valtrix-v3.3';
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.json', './icon.svg'])));
+  e.waitUntil(
+    caches.open(CACHE).then((c) =>
+      Promise.allSettled(['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'].map((u) => c.add(u)))
+    )
+  );
   self.skipWaiting();
 });
 self.addEventListener('activate', (e) => {
